@@ -22,6 +22,8 @@ jobs:
         run: node build.js
         env:
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+      - name: Copy static files
+        run: mkdir -p static && cp -r static/. dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
